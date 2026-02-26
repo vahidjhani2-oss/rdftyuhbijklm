@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه استعلام گواهینامه - پلیس راهور ناجا</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; }
+        .police-blue { background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%); }
+        .police-shield { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%); }
+        .loading-ring { animation: spin 1s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .pulse-glow { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 0 20px rgba(30,58,138,0.5); } 50% { box-shadow: 0 0 40px rgba(30,58,138,0.8); } }
+        .glass-effect { backdrop-filter: blur(20px); background: rgba(255,255,255,0.95); }
+        .gov-badge { position: absolute; top: -15px; right: -15px; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen overflow-x-hidden">
+
+<!-- ===== PAGE 1: FORM صفحه ورود ===== -->
+<div id="page1" class="min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-2xl">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <div class="police-blue w-32 h-32 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-4xl pulse-glow">
+                <i class="fas fa-shield-alt text-5xl text-white"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black text-gray-900 mb-4">سامانه استعلام گواهینامه</h1>
+            <div class="police-blue inline-block px-8 py-3 rounded-full text-2xl font-bold text-white shadow-2xl">
+                <i class="fas fa-building-government mr-3"></i>پلیس راهنمایی و رانندگی ناجا
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="glass-effect rounded-3xl p-12 shadow-4xl border border-white/50 relative overflow-hidden">
+            <!-- Official Badge -->
+            <div class="gov-badge bg-gradient-to-br from-red-600 to-red-800 text-white p-4 rounded-2xl shadow-2xl font-bold text-xl transform rotate-12">
+                <i class="fas fa-crown mr-2"></i>رسمی
+            </div>
+
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">ورود اطلاعات هویتی</h2>
+                <p class="text-xl text-gray-700">برای استعلام گواهینامه اطلاعات زیر را وارد نمایید</p>
+            </div>
+
+            <form id="entryForm" class="space-y-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- نام -->
+                    <div>
+                        <label class="block text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-user text-blue-600 mr-3"></i>نام
+                        </label>
+                        <input type="text" id="firstName" class="w-full p-6 text-xl border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500 focus:border-transparent transition-all bg-white/50" placeholder="احمد" required>
+                    </div>
+
+                    <!-- نام خانوادگی -->
+                    <div>
+                        <label class="block text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-users text-blue-600 mr-3"></i>نام خانوادگی
+                        </label>
+                        <input type="text" id="lastName" class="w-full p-6 text-xl border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500 focus:border-transparent transition-all bg-white/50" placeholder="محمدی" required>
+                    </div>
+                </div>
+
+                <!-- کد ملی -->
+                <div>
+                    <label class="block text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-id-card text-blue-600 mr-3"></i>کد ملی (10 رقمی)
+                    </label>
+                    <input type="text" id="nationalCode" maxlength="10" class="w-full p-6 text-xl border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500 focus:border-transparent transition-all bg-white/50" placeholder="1234567890" required>
+                </div>
+
+                <!-- شماره تماس -->
+                <div>
+                    <label class="block text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-phone text-blue-600 mr-3"></i>شماره تماس (11 رقمی)
+                    </label>
+                    <input type="text" id="phone" maxlength="11" class="w-full p-6 text-xl border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500 focus:border-transparent transition-all bg-white/50" placeholder="09123456789" required>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-8 bg-gradient-to-r from-blue-600 to-indigo-700 text-3xl font-black text-white rounded-3xl shadow-4xl hover:shadow-6xl hover:scale-105 transition-all transform hover:-translate-y-1">
+                    <i class="fas fa-search mr-4 animate-pulse"></i>
+                    <span class="inline-block">استعلام گواهینامه</span>
+                    <i class="fas fa-arrow-left ml-4"></i>
+                </button>
+            </form>
+
+            <!-- Footer Text -->
+            <div class="mt-12 pt-8 border-t-2 border-gray-200 text-center">
+                <p class="text-lg text-gray-600">
+                    <i class="fas fa-lock mr-2 text-green-600"></i>
+                    اطلاعات شما کاملاً محرمانه و امن است
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 2: LOADING ===== -->
+<div id="page2" class="min-h-screen flex items-center justify-center p-6 hidden bg-gradient-to-br from-blue-50 to-indigo-50">
+    <div class="glass-effect rounded-3xl p-20 text-center shadow-4xl max-w-2xl w-full relative">
+        <!-- Header -->
+        <div class="police-blue w-28 h-28 rounded-3xl flex items-center justify-center mx-auto mb-12 shadow-4xl">
+            <i class="fas fa-shield-alt text-4xl text-white loading-ring"></i>
+        </div>
+        
+        <div class="space-y-6">
+            <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-8">لطفاً شکیبا باشید</h2>
+            <div class="flex items-center justify-center space-x-4 space-x-reverse mb-8">
+                <div class="w-6 h-6 bg-blue-600 rounded-full loading-ring"></div>
+                <div class="w-6 h-6 bg-indigo-600 rounded-full loading-ring" style="animation-delay: 0.2s;"></div>
+                <div class="w-6 h-6 bg-purple-600 rounded-full loading-ring" style="animation-delay: 0.4s;"></div>
+            </div>
+            <p class="text-2xl text-gray-700 font-bold">در حال اتصال به سامانه مرکزی پلیس راهور...</p>
+            <div class="flex items-center justify-center space-x-2 space-x-reverse">
+                <div class="w-3 h-3 bg-gray-400 rounded-full loading-ring" style="animation-duration: 1s;"></div>
+                <span class="text-xl font-mono text-gray-500">بررسی اطلاعات</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 3: RESULT (خیلی زیبا و رسمی) ===== -->
+<div id="page3" class="min-h-screen p-6 hidden bg-gradient-to-br from-emerald-50 via-white to-blue-50">
+    <div class="container mx-auto max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <div class="police-shield w-24 h-24 rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-4xl">
+                <i class="fas fa-check-double text-3xl text-white"></i>
+            </div>
+            <h1 class="text-5xl font-black text-gray-900 mb-4">نتیجه استعلام گواهینامه</h1>
+            <div class="police-blue inline-block px-12 py-4 rounded-2xl text-2xl font-bold text-white shadow-2xl mx-auto">
+                معتبر و ثبت شده در سامانه
+            </div>
+        </div>
+
+        <!-- Main Result Card -->
+        <div class="glass-effect rounded-4xl shadow-4xl overflow-hidden border-4 border-white/50 backdrop-blur-xl">
+            <!-- Top Banner -->
+            <div class="police-blue p-8 text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-3xl font-black mb-1">گواهینامه رانندگی معتبر</h2>
+                        <p class="opacity-90">شماره پرونده: RAH-۱۴۰۳-۱۲۳۴۵۶</p>
+                    </div>
+                    <div class="w-20 h-20 bg-white/30 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-certificate text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-12">
+                <!-- Official Statement -->
+                <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-4 border-green-200 rounded-3xl p-10 mb-12 text-center">
+                    <div class="police-shield w-20 h-20 mx-auto mb-6 p-4 rounded-2xl">
+                        <i class="fas fa-stamp text-xl text-white"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-gray-900 mb-6">اظهار رسمی</h3>
+                    <p class="text-xl text-gray-800 leading-relaxed">
+                        بدین‌وسیله به اطلاع می‌رساند که گواهینامه رانندگی متعلق به 
+                        <span id="resultName" class="font-black text-2xl text-blue-800"></span> 
+                        با کد ملی <span id="resultNationalCode" class="font-bold text-blue-800"></span> 
+                        در سامانه مرکزی پلیس راهنمایی و رانندگی ناجا 
+                        <span class="text-green-700 font-black text-2xl">ثبت و معتبر</span> می‌باشد.
+                    </p>
+                    <p class="text-lg text-gray-600 mt-6">امضا: رئیس پلیس راهور ناجا | تاریخ: ۱۴۰۳/۰۲/۱۵</p>
+                </div>
+
+                <!-- Driver Info Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <div class="group p-8 bg-white/70 rounded-3xl border-2 border-gray-100 hover:border-blue-300 hover:shadow-2xl transition-all">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-xl text-blue-600"></i>
+                            </div>
+                            <h4 class="text-2xl font-bold text-gray-900">مشخصات فردی</h4>
+                        </div>
+                        <div id="infoName" class="text-3xl font-black text-gray-900"></div>
+                        <div class="text-xl text-gray-600 mt-2">نام و نام خانوادگی</div>
+                    </div>
+
+                    <div class="group p-8 bg-white/70 rounded-3xl border-2 border-gray-100 hover:border-green-300 hover:shadow-2xl transition-all">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-id-card text-xl text-green-600"></i>
+                            </div>
+                            <h4 class="text-2xl font-bold text-gray-900">کد ملی</h4>
+                        </div>
+                        <div id="infoNationalCode" class="text-3xl font-black text-gray-900"></div>
+                        <div class="text-xl text-gray-600 mt-2">شناسه یکتا</div>
+                    </div>
+
+                    <div class="group p-8 bg-white/70 rounded-3xl border-2 border-gray-100 hover:border-indigo-300 hover:shadow-2xl transition-all md:col-span-2 lg:col-span-1">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-xl text-indigo-600"></i>
+                            </div>
+                            <h4 class="text-2xl font-bold text-gray-900">شماره تماس</h4>
+                        </div>
+                        <div id="infoPhone" class="text-3xl font-black text-gray-900"></div>
+                        <div class="text-xl text-gray-600 mt-2">تأیید هویت</div>
+                    </div>
+                </div>
+
+                <!-- Status Badges -->
+                <div class="grid md:grid-cols-4 gap-6 mb-16">
+                    <div class="p-8 bg-gradient-to-br from-green-500 to-emerald-600 text-white rounded-3xl text-center shadow-2xl hover:scale-105 transition-all">
+                        <i class="fas fa-check-circle text-4xl mb-4"></i>
+                        <div class="text-2xl font-black">معتبر</div>
+                        <div class="text-lg opacity-90">تا ۱۴۰۶</div>
+                    </div>
+                    <div class="p-8 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-3xl text-center shadow-2xl hover:scale-105 transition-all">
+                        <i class="fas fa-shield-check text-4xl mb-4"></i>
+                        <div class="text-2xl font-black">بدون تخلف</div>
+                        <div class="text-lg opacity-90">✅ تأیید شده</div>
+                    </div>
+                    <div class="p-8 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-3xl text-center shadow-2xl hover:scale-105 transition-all">
+                        <i class="fas fa-star text-4xl mb-4"></i>
+                        <div class="text-2xl font-black">امتیاز کامل</div>
+                        <div class="text-lg opacity-90">30/30</div>
+                    </div>
+                    <div class="p-8 bg-gradient-to-br from-purple-500 to-violet-600 text-white rounded-3xl text-center shadow-2xl hover:scale-105 transition-all">
+                        <i class="fas fa-award text-4xl mb-4"></i>
+                        <div class="text-2xl font-black">گواهینامه طلایی</div>
+                        <div class="text-lg opacity-90">رتبه 1%</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid md:grid-cols-3 gap-6 pt-12 border-t-4 border-gray-100">
+                    <button onclick="printCertificate()" class="group py-8 bg-gradient-to-r from-green-600 to-emerald-700 text-2xl font-black text-white rounded-3xl shadow-4xl hover:shadow-6xl transition-all hover:scale-105">
+                        <i class="fas fa-print group-hover:mr-3 transition-all"></i>
+                        <span>پرینت گواهی</span>
+                    </button>
+                    <button onclick="shareResult()" class="group py-8 bg-gradient-to-r from-blue-600 to-indigo-700 text-2xl font-black text-white rounded-3xl shadow-4xl hover:shadow-6xl transition-all hover:scale-105">
+                        <i class="fas fa-share-alt group-hover:mr-3 transition-all"></i>
+                        <span>اشتراک گذاری</span>
+                    </button>
+                    <button onclick="newInquiry()" class="group py-8 bg-gradient-to-r from-gray-700 to-gray-800 text-2xl font-black text-white rounded-3xl shadow-4xl hover:shadow-6xl transition-all hover:scale-105">
+                        <i class="fas fa-search group-hover:mr-3 transition-all"></i>
+                        <span>استعلام جدید</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('entryForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form data
+    const firstName = document.getElementById('firstName').value;
+    const lastName = document.getElementById('lastName').value;
+    const nationalCode = document.getElementById('nationalCode').value;
+    const phone = document.getElementById('phone').value;
+    
+    // Validation
+    if(firstName.length < 2 || lastName.length < 2 || nationalCode.length !== 10 || phone.length !== 11) {
+        alert('لطفاً تمام فیلدها را به درستی پر کنید');
+        return;
+    }
+    
+    // Save data for result page
+    window.resultData = { firstName, lastName, nationalCode, phone };
+    
+    // Hide page 1, show page 2
+    document.getElementById('page1').classList.add('hidden');
+    document.getElementById('page2').classList.remove('hidden');
+    
+    // After 4 seconds go to page 3
+    setTimeout(() => {
+        document.getElementById('page2').classList.add('hidden');
+        document.getElementById('page3').classList.remove('hidden');
+        
+        // Fill result data
+        document.getElementById('resultName').textContent = `${firstName} ${lastName}`;
+        document.getElementById('resultNationalCode').textContent = nationalCode;
+        document.getElementById('infoName').textContent = `${firstName} ${lastName}`;
+        document.getElementById('infoNationalCode').textContent = nationalCode;
+        document.getElementById('infoPhone').textContent = phone;
+        
+        // Smooth scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 4000);
+});
+
+function printCertificate() {
+    window.print();
+}
+
+function shareResult() {
+    const text = `گواهینامه من معتبر است! ✅`;
+    if(navigator.share) {
+        navigator.share({ title: 'استعلام گواهینامه', text });
+    } else {
+        navigator.clipboard.writeText(text);
+        alert('متن کپی شد!');
+    }
+}
+
+function newInquiry() {
+    document.getElementById('page3').classList.add('hidden');
+    document.getElementById('page1').classList.remove('hidden');
+    document.getElementById('entryForm').reset();
+    document.getElementById('firstName').focus();
+}
+
+// Phone input formatting
+document.getElementById('phone').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if(value.length >= 2) value = '09' + value.slice(-9);
+    e.target.value = value.slice(0,11);
+});
+
+// National code formatting
+document.getElementById('nationalCode').addEventListener('input', function(e) {
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0,10);
+});
+
+// Auto focus
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('firstName').focus();
+});
+</script>
+
+</body>
+</html>
